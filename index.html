@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f5f5ed">
+<title>王氏家谱·白螺</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#f5f5ed;color:#18382f;font:16px/1.55 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+#frame{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fffefa}
+main{max-width:410px;margin:clamp(32px,10vh,96px) auto;padding:25px;background:#fffefa;border:1px solid #d5e2d8;border-top:4px solid #184d3d;border-radius:14px}
+h1{font-size:clamp(23px,6.5vw,29px);margin:0 0 18px;color:#184d3d}
+label{display:block;margin-bottom:6px}
+input,button{display:block;width:100%;min-height:46px;border-radius:8px;font:inherit}
+input{padding:8px 11px;border:1px solid #9eb6a9}
+button{margin-top:12px;background:#184d3d;color:#fffefa;border:1px solid #184d3d;font-weight:650;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:2px solid #86621e;outline-offset:3px}
+.alert{margin:9px 0 0;color:#932c25}
+.tip{margin:12px 0 0;color:#526b61;font-size:12.5px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<iframe id="frame" hidden title="王氏家谱·白螺"></iframe>
+
+<main id="gate">
+<h1>王氏家谱·白螺</h1>
+<form id="login-form">
+<label for="password">家族口令</label>
+<input id="password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+<p class="alert" id="alert" role="alert" hidden></p>
+<button type="submit" id="submit-btn">进入家谱</button>
+<p class="tip">未获授权请勿访问；请通过家族渠道获取口令。</p>
+</form>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
