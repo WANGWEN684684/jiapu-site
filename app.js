@@ -6,6 +6,7 @@ const RETRY_WINDOW = 10 * 60 * 1000;   // 10 分钟限错窗口
 const ATTEMPT_LIMIT = 8;               // 窗口内最多错误次数
 const SESSION_MS = 7 * 24 * 60 * 60 * 1000; // 7 天免登录
 const ENC_URL = 'jiapu.enc';
+const CACHE_KEY = 'main-v2';   // 正文更新后递增，使旧本地缓存自动失效
 
 const gate = document.getElementById('gate');
 const frame = document.getElementById('frame');
@@ -31,7 +32,7 @@ async function cacheGet() {
   const db = await openCache();
   return new Promise((resolve, reject) => {
     const tx = db.transaction('cache', 'readonly');
-    const get = tx.objectStore('cache').get('main');
+    const get = tx.objectStore('cache').get(CACHE_KEY);
     get.onsuccess = () => {
       const row = get.result;
       if (row && row.expiresAt > Date.now()) resolve(row.html);
@@ -45,7 +46,7 @@ async function cacheSet(html) {
   const db = await openCache();
   return new Promise((resolve, reject) => {
     const tx = db.transaction('cache', 'readwrite');
-    tx.objectStore('cache').put({ html, expiresAt: Date.now() + SESSION_MS }, 'main');
+    tx.objectStore('cache').put({ html, expiresAt: Date.now() + SESSION_MS }, CACHE_KEY);
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
   });
